@@ -128,8 +128,11 @@ export default function OfferRide() {
                               type="datetime-local" 
                               className="bg-slate-50" 
                               {...field} 
-                              value={field.value ? new Date(field.value).toISOString().slice(0, 16) : ""}
-                              onChange={(e) => field.onChange(new Date(e.target.value))}
+                              value={field.value instanceof Date && !isNaN(field.value.getTime()) ? new Date(field.value.getTime() - field.value.getTimezoneOffset() * 60000).toISOString().slice(0, 16) : field.value || ""}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                field.onChange(val ? new Date(val) : null);
+                              }}
                             />
                           </FormControl>
                           <FormMessage />

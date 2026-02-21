@@ -65,7 +65,13 @@ export async function registerRoutes(
   app.post(api.rides.create.path, async (req, res) => {
     if (!req.isAuthenticated()) return res.status(401).send("Not authenticated");
     try {
-      const input = api.rides.create.input.parse(req.body);
+      const bodySchema = api.rides.create.input.extend({
+        availableSeats: z.coerce.number(),
+        carMileage: z.coerce.string(), // Keep as string if schema says text, or coerce if numeric
+        pricePerSeat: z.coerce.string(),
+        departureTime: z.coerce.date(),
+      });
+      const input = bodySchema.parse(req.body);
       const ride = await storage.createRide({ ...input, driverId: req.user!.id });
       res.status(201).json(ride);
     } catch (error) {
