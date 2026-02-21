@@ -1,0 +1,233 @@
+Alright. You want a **clear, powerful prompt** you can paste into Replit AI so it builds the frontend properly — not some half-baked UI.
+
+I’ll give you a **structured master prompt** + clear console-style feature checklist.
+
+You can paste this directly into Replit AI.
+
+---
+
+# ✅ MASTER PROMPT FOR REPLIT (Frontend Only)
+
+Copy everything below 👇
+
+---
+
+**Prompt:**
+
+Build a modern, responsive carpooling web application frontend called **Online Car Revolution System** using:
+
+* Next.js (App Router)
+* Tailwind CSS
+* TypeScript
+* ShadCN UI components
+* Axios for API calls
+* Zustand for state management
+
+The UI should look clean, premium, startup-level (similar to BlaBlaCar + Uber style).
+
+Use a light theme with primary color: Blue (#2563eb).
+
+---
+
+## 🚗 Pages Required
+
+### 1️⃣ Landing Page (/)
+
+Sections:
+
+* Hero section with headline: “Share Rides. Save Money. Travel Smart.”
+* Search ride form (Source, Destination, Date, Passengers)
+* How It Works (3 steps)
+* Benefits (Save fuel, Reduce traffic, Earn money)
+* Call to action buttons (Search Ride, Offer Ride)
+* Footer
+
+---
+
+### 2️⃣ Register Page (/register)
+
+Fields:
+
+* Full Name
+* Email
+* Phone
+* Password
+* Role (Driver / Passenger)
+
+Validation required.
+
+---
+
+### 3️⃣ Login Page (/login)
+
+Fields:
+
+* Email
+* Password
+
+On success:
+Store JWT token in local storage.
+
+---
+
+### 4️⃣ Dashboard (/dashboard)
+
+Sidebar navigation:
+
+* My Rides
+* Offer Ride
+* Booked Rides
+* Profile
+* Logout
+
+---
+
+### 5️⃣ Offer Ride Page (/offer-ride)
+
+Form Fields:
+
+* Source
+* Destination
+* Departure Date & Time
+* Available Seats
+* Car Model
+* Car Mileage
+* Fuel Price (auto-calculated placeholder)
+* Price Per Seat (auto calculated preview)
+
+On submit:
+Send POST request to backend.
+
+---
+
+### 6️⃣ Search Ride Page (/search)
+
+Filters:
+
+* Source
+* Destination
+* Date
+
+Display ride cards:
+Each card shows:
+
+* Driver Name
+* Car Model
+* Departure Time
+* Available Seats
+* Price per Seat
+* Rating
+* Book Now button
+
+---
+
+### 7️⃣ Ride Details Page (/ride/[id])
+
+Show:
+
+* Full ride info
+* Map placeholder section
+* Driver info
+* Price breakdown
+* Book seat button
+
+---
+
+### 8️⃣ Profile Page
+
+Show:
+
+* User details
+* Rating
+* Edit profile option
+
+---
+
+## 🧠 Features Required
+
+* Protected routes (Dashboard requires login)
+* Global auth state using Zustand
+* API utility file (axios base URL config)
+* Reusable components:
+
+  * Navbar
+  * Sidebar
+  * RideCard
+  * Button
+  * Input
+* Loading states
+* Error handling
+* Empty state UI
+
+---
+
+## 🎨 UI Requirements
+
+* Fully responsive (mobile + desktop)
+* Card-based layout
+* Smooth hover effects
+* Subtle animations
+* Clean spacing
+* Modern typography
+
+---
+
+## 🗂 Folder Structure
+
+/src
+/app
+/components
+/lib
+/store
+/types
+/utils
+
+---
+
+## 📦 Deliverables
+
+* Fully working frontend
+* Dummy API integration ready
+* Clean code structure
+* Proper TypeScript types
+* No placeholder lorem text
+
+---
+
+# 🔥 Console-Level Feature Checklist
+
+After generating, ensure these work:
+
+[ ] User can register
+[ ] User can login
+[ ] Token saved in localStorage
+[ ] Protected dashboard works
+[ ] Offer Ride form submits
+[ ] Search Ride fetches list
+[ ] Ride details page dynamic routing works
+[ ] Responsive on mobile
+[ ] Clean component structure
+
+---
+
+# 💡 Extra Upgrade Prompt (Optional Advanced Add-On)
+
+After it generates the base project, use this second prompt:
+
+> Improve UI to look more premium. Add subtle animations using Framer Motion. Add loading skeletons. Improve ride cards with better spacing and hover elevation effects. Add a dynamic price calculation preview based on distance and mileage (mock calculation).
+
+---
+
+This will force Replit to level up the UI.
+
+---
+
+If you want, next I can give:
+
+* Backend prompt
+* Full-stack combined prompt
+* Database schema prompt
+* Deployment prompt
+* Or investor pitch version
+
+What’s the move?
