@@ -45,9 +45,9 @@ export default function OfferRide() {
   useEffect(() => {
     if (watchMileage > 0) {
       // Mock calculation logic: Base fee + (Mileage * fuel factor)
-      // In a real app, you'd use distance API between source/dest
-      const estimatedCost = (watchMileage * 0.15) + 5; 
-      setCalculatedPrice(parseFloat(estimatedCost.toFixed(2)));
+      // In India, roughly ₹10-15 per km is common for carpooling
+      const estimatedCost = (watchMileage * 12) + 100; 
+      setCalculatedPrice(Math.round(estimatedCost));
     }
   }, [watchMileage]);
 
@@ -128,10 +128,16 @@ export default function OfferRide() {
                               type="datetime-local" 
                               className="bg-slate-50" 
                               {...field} 
-                              value={field.value instanceof Date && !isNaN(field.value.getTime()) ? new Date(field.value.getTime() - field.value.getTimezoneOffset() * 60000).toISOString().slice(0, 16) : field.value || ""}
+                              value={field.value instanceof Date && !isNaN(field.value.getTime()) ? new Date(field.value.getTime() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 16) : field.value || ""}
                               onChange={(e) => {
                                 const val = e.target.value;
-                                field.onChange(val ? new Date(val) : null);
+                                if (val) {
+                                  const date = new Date(val);
+                                  // Adjust back from IST to UTC for storage
+                                  field.onChange(new Date(date.getTime() - 5.5 * 60 * 60 * 1000));
+                                } else {
+                                  field.onChange(null);
+                                }
                               }}
                             />
                           </FormControl>
@@ -193,10 +199,10 @@ export default function OfferRide() {
                       name="pricePerSeat"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Price ($)</FormLabel>
+                          <FormLabel>Price (₹)</FormLabel>
                           <FormControl>
                             <div className="relative">
-                              <DollarSign className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                              <span className="absolute left-3 top-3 h-4 w-4 text-muted-foreground font-bold">₹</span>
                               <Input type="number" className="pl-9 bg-slate-50" {...field} />
                             </div>
                           </FormControl>
@@ -214,7 +220,7 @@ export default function OfferRide() {
                       </div>
                       <div>
                         <p className="text-sm font-medium text-blue-900">Recommended Price Range</p>
-                        <p className="text-xs text-blue-700">Based on your car's mileage, a fair price is around <span className="font-bold">${calculatedPrice} - ${calculatedPrice + 5}</span> per seat.</p>
+                        <p className="text-xs text-blue-700">Based on your car's mileage, a fair price is around <span className="font-bold">₹{calculatedPrice} - ₹{calculatedPrice + 50}</span> per seat.</p>
                       </div>
                     </div>
                   )}

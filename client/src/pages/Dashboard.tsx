@@ -131,7 +131,11 @@ function BookingCard({ booking }: { booking: any }) {
               </div>
               <p className="text-slate-500 text-sm flex items-center gap-2">
                 <Calendar className="w-3.5 h-3.5" /> 
-                {format(new Date(booking.ride.departureTime), "MMM d, yyyy • h:mm a")}
+                {new Date(booking.ride.departureTime).toLocaleString('en-IN', { 
+                  timeZone: 'Asia/Kolkata',
+                  dateStyle: 'medium',
+                  timeStyle: 'short'
+                })}
               </p>
             </div>
           </div>
@@ -141,7 +145,7 @@ function BookingCard({ booking }: { booking: any }) {
               {booking.status}
             </Badge>
             <div className="text-right">
-              <p className="font-bold text-lg">${booking.ride.pricePerSeat}</p>
+              <p className="font-bold text-lg">₹{booking.ride.pricePerSeat}</p>
               <p className="text-xs text-slate-500">1 seat</p>
             </div>
           </div>

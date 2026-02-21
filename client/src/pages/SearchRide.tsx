@@ -128,7 +128,7 @@ function RideCard({ ride }: { ride: any }) {
                 <div className="flex-1 space-y-6">
                   <div>
                     <p className="font-bold text-lg text-slate-900">
-                      {format(new Date(ride.departureTime), "HH:mm")}
+                      {format(new Date(ride.departureTime), "HH:mm", { timeZone: "Asia/Kolkata" } as any)}
                     </p>
                     <p className="text-slate-600 font-medium">{ride.source}</p>
                   </div>
@@ -160,7 +160,7 @@ function RideCard({ ride }: { ride: any }) {
               </div>
 
               <div className="text-right">
-                <p className="text-2xl font-bold text-primary">${ride.pricePerSeat}</p>
+                <p className="text-2xl font-bold text-primary">₹{ride.pricePerSeat}</p>
                 <p className="text-sm text-slate-500">per seat</p>
               </div>
             </div>
@@ -189,7 +189,7 @@ function RideCard({ ride }: { ride: any }) {
         <div className="py-4 space-y-4">
           <div className="flex items-center justify-between p-4 bg-slate-50 rounded-lg">
             <span className="text-sm font-medium">Total Price (1 Seat)</span>
-            <span className="text-xl font-bold text-primary">${ride.pricePerSeat}</span>
+            <span className="text-xl font-bold text-primary">₹{ride.pricePerSeat}</span>
           </div>
           
           {!user ? (
